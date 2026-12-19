@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08060a">
+<title>The Museum of You | Sarauniya</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+ --black:#08060a;
+ --panel:#120d14;
+ --pink:#ff5ca8;
+ --rose:#ffacd0;
+ --gold:#dcb78a;
+ --white:#fff2f8;
+ --muted:#bba6b5;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--black);color:var(--white);
+ font-family:'DM Sans',sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% -10%,#52203c 0%,transparent 48%);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;
+ background-image:radial-gradient(#fff 0.6px,transparent .6px);
+ background-size:29px 29px;z-index:0;
+}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{
+ position:absolute;color:var(--pink);opacity:0;
+ text-shadow:0 0 12px var(--pink);
+ animation:float linear infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(10vh) rotate(0);opacity:0}
+ 15%{opacity:.7}
+ 85%{opacity:.5}
+ 100%{transform:translateY(-110vh) rotate(270deg);opacity:0}
+}
+main{position:relative;z-index:1}
+.screen{
+ display:none;min-height:100svh;padding:40px 20px;
+ align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;animation:appear .8s ease;
+}
+.screen.active{display:flex}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-size:clamp(54px,13vw,100px);line-height:.9;margin:0}
+h2{font-size:clamp(39px,9vw,62px);line-height:1;margin:0 0 20px}
+h3{font-size:30px;color:var(--rose);margin:0 0 12px}
+.pink{color:var(--pink);text-shadow:0 0 25px #ff5ca855}
+.gold{color:var(--gold)}
+.eyebrow{
+ font-size:10px;letter-spacing:4px;text-transform:uppercase;
+ color:var(--gold);margin-bottom:22px
+}
+p{font-size:14px;font-weight:300;line-height:2;color:#dfcfda}
+.subtitle{max-width:440px}
+button{
+ cursor:pointer;color:white;font-family:inherit;
+ border:1px solid #ff75b4;background:linear-gradient(110deg,#e34b91,#8e3b78);
+ border-radius:40px;padding:15px 26px;font-size:10px;
+ font-weight:600;letter-spacing:2px;transition:.25s;
+ box-shadow:0 0 25px #ff5ca822;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 0 35px #ff5ca855}
+button:active{transform:scale(.97)}
+.card{
+ width:min(100%,470px);padding:30px 23px;
+ background:linear-gradient(145deg,#ff5ca810,#ffffff05);
+ border:1px solid #ff9bc32e;border-radius:24px;
+ box-shadow:0 20px 65px #0008,0 0 40px #ff5ca30a;
+}
+.ornament{font-size:35px;margin-bottom:18px}
+.hero-mark{
+ width:180px;height:180px;border:1px solid #dcb78a77;
+ border-radius:50%;display:grid;place-items:center;
+ margin:32px auto;position:relative;
+ box-shadow:0 0 35px #ff5ca822,inset 0 0 30px #ff5ca811;
+}
+.hero-mark:before,.hero-mark:after{
+ content:"";position:absolute;inset:10px;border:1px solid #ff83b544;border-radius:50%;
+}
+.hero-mark:after{inset:22px;border-style:dashed;opacity:.5}
+.hero-mark span{font-family:'Cormorant Garamond';font-size:76px;color:var(--pink)}
+.small{font-size:10px;letter-spacing:2px;color:#a98b9e}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;width:min(100%,470px);margin:24px auto;
+}
+.exhibit{
+ min-height:175px;padding:19px 12px;border-radius:18px;
+ border:1px solid #ff9bc32b;background:linear-gradient(145deg,#ff5ca812,#ffffff04);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:10px;transition:.3s;cursor:pointer;
+}
+.exhibit:hover{background:#ff5ca824;transform:translateY(-3px)}
+.exhibit .symbol{font-size:34px}
+.exhibit strong{font-family:'Cormorant Garamond';font-size:23px;font-weight:400;color:#ffc0db}
+.exhibit small{font-size:9px;letter-spacing:1px;color:#bba6b5}
+.detail{
+ display:none;width:min(100%,470px);margin:0 auto 20px;
+ padding:24px 20px;border:1px solid #ff9bc355;
+ border-radius:20px;background:#1a101b;
+ animation:appear .5s ease;
+}
+.detail.show{display:block}
+.detail p{font-size:14px}
+.detail .symbol{font-size:34px;margin-bottom:12px}
+.progress{display:flex;gap:6px;margin:20px auto}
+.progress span{width:22px;height:3px;border-radius:4px;background:#392333}
+.progress span.done{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.gallery-frame{
+ width:min(100%,390px);padding:12px;
+ border:1px solid #dcb78a88;
+ background:linear-gradient(145deg,#241724,#0e0a10);
+ box-shadow:0 0 45px #ff5ca822;
+ margin:22px auto;
+}
+.frame-inner{
+ min-height:290px;border:1px solid #ff8cb74d;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;padding:24px;
+ background:radial-gradient(circle,#53213c55,transparent 70%);
+}
+.frame-inner .art{font-size:85px;filter:drop-shadow(0 0 20px #ff5ca8)}
+.frame-caption{font-size:9px;letter-spacing:3px;color:var(--gold);margin-top:20px}
+.letter{text-align:left}
+.letter p{font-size:14px;line-height:2.15;margin-bottom:16px}
+.signature{font-family:'Cormorant Garamond';font-size:30px;color:var(--pink);font-style:italic;margin-top:25px}
+#sound{
+ position:fixed;right:13px;top:13px;z-index:10;
+ padding:9px 12px;background:#ffffff0b;border-color:#ff9bc344
+}
+.footer{font-size:9px;color:#977b8e;letter-spacing:2px;margin-top:25px}
+@media(max-width:360px){
+ .gallery-grid{gap:8px}
+ .exhibit{min-height:150px;padding:12px 7px}
+ .card{padding:24px 17px}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<button id="sound" onclick="toggleSound()">♫ SOUND OFF</button>
+
+<main>
+
+<section class="screen active" id="entrance">
+ <div class="eyebrow">A private collection · Est. in my heart</div>
+ <div class="hero-mark"><span>♡</span></div>
+ <p class="small">WELCOME TO</p>
+ <h1>THE MUSEUM<br><span class="pink">OF YOU.</span></h1>
+ <p class="subtitle">A collection of beautiful things, extraordinary details and priceless moments. There is only one masterpiece this museum was ever built to celebrate.</p>
+ <p class="gold serif" style="font-size:25px;font-style:italic">Sarauniya.</p>
+ <button onclick="go('welcome')" style="margin-top:22px">OPEN THE MUSEUM ✦</button>
+ <div class="footer">CURATED WITH LOVE BY HAMZAIN</div>
+</section>
+
+<section class="screen" id="welcome">
+ <div class="eyebrow">The curator's introduction</div>
+ <div class="card">
+  <div class="ornament">🏛️</div>
+  <h2>Dear <span class="pink">visitor,</span></h2>
+  <p>Welcome to a museum unlike any other.</p>
+  <p>Inside these walls, you won't find paintings by famous artists or sculptures made of marble.</p>
+  <p>You'll find little pieces of admiration, dreams, beauty, laughter and love.</p>
+  <p>Every exhibit has one thing in common: it reminds the curator of someone incredibly special.</p>
+  <p class="serif pink" style="font-size:27px">And that someone is you.</p>
+ </div>
+ <button onclick="go('exhibits')" style="margin-top:25px">EXPLORE THE COLLECTION →</button>
+</section>
+
+<section class="screen" id="exhibits">
+ <div class="eyebrow">The permanent collection</div>
+ <h2>Six exhibits.<br><span class="pink">One masterpiece.</span></h2>
+ <p class="subtitle">Every gallery holds something I want you to know. Enter each one.</p>
+
+ <div class="gallery-grid">
+  <div class="exhibit" onclick="openExhibit(0)"><span class="symbol">🌹</span><strong>The Masterpiece</strong><small>HER BEAUTY</small></div>
+  <div class="exhibit" onclick="openExhibit(1)"><span class="symbol">🦋</span><strong>The Rare Collection</strong><small>HER UNIQUENESS</small></div>
+  <div class="exhibit" onclick="openExhibit(2)"><span class="symbol">🌌</span><strong>The Dream Gallery</strong><small>HER FUTURE</small></div>
+  <div class="exhibit" onclick="openExhibit(3)"><span class="symbol">🎀</span><strong>The Little Things</strong><small>HER PERSONALITY</small></div>
+  <div class="exhibit" onclick="openExhibit(4)"><span class="symbol">💌</span><strong>The Love Archive</strong><small>WHAT SHE MEANS</small></div>
+  <div class="exhibit" onclick="openExhibit(5)"><span class="symbol">✨</span><strong>The Unwritten</strong><small>WHAT MAY COME</small></div>
+ </div>
+
+ <div class="detail" id="detail">
+  <div class="symbol" id="detailIcon">🌹</div>
+  <h3 id="detailTitle">The Masterpiece</h3>
+  <p id="detailText"></p>
+  <p class="gold small" id="detailLabel"></p>
+  <button onclick="closeExhibit()" style="margin-top:12px">RETURN TO THE GALLERY</button>
+ </div>
+
+ <div class="progress" id="progress"></div>
+ <p class="small" id="collectionCount">0 OF 6 EXHIBITS VISITED</p>
+ <button id="galleryNext" onclick="go('portrait')" disabled style="margin-top:20px;opacity:.4">VIEW THE MASTERPIECE</button>
+</section>
+
+<section class="screen" id="portrait">
+ <div class="eyebrow">The centrepiece of the entire museum</div>
+ <div class="gallery-frame">
+  <div class="frame-inner">
+   <div class="art">🌹</div>
+   <h2 style="margin-top:12px">Sarauniya</h2>
+   <p class="gold" style="font-size:10px;letter-spacing:3px">ONE OF ONE · PRICELESS</p>
+   <div class="frame-caption">THE MASTERPIECE THAT INSPIRED IT ALL</div>
+  </div>
+ </div>
+ <h2>There is no <span class="pink">duplicate.</span></h2>
+ <p class="subtitle">Some things cannot be recreated. Not because they are perfect, but because they are wonderfully, beautifully themselves.</p>
+ <p class="serif pink" style="font-size:25px;font-style:italic">You are one of those things.</p>
+ <button onclick="go('archive')" style="margin-top:22px">ENTER THE LOVE ARCHIVE 💗</button>
+</section>
+
+<section class="screen" id="archive">
+ <div class="eyebrow">A record of what matters</div>
+ <div class="card">
+  <div class="ornament">💗</div>
+  <h2>The Love <span class="pink">Archive.</span></h2>
+  <p>Some collections are made of things people can hold.</p>
+  <p>This one is made of things that live in the heart.</p>
+  <p>It contains the happiness of knowing you, the gratitude of having you in my life, the prayers I make for your success, and the hope that we keep creating beautiful memories together.</p>
+  <p>It contains a simple truth: you are appreciated even in moments when nobody is saying it aloud.</p>
+  <p class="serif pink" style="font-size:28px">Your place in my heart is not an exhibition. It is permanent.</p>
+ </div>
+ <button onclick="go('future')" style="margin-top:25px">VISIT THE UNWRITTEN GALLERY ✨</button>
+</section>
+
+<section class="screen" id="future">
+ <div class="eyebrow">An exhibition still being written</div>
+ <h2>The Unwritten <span class="pink">Future.</span></h2>
+ <div class="gallery-frame">
+  <div class="frame-inner">
+   <div class="art">🌙</div>
+   <h2>In Sha Allah.</h2>
+   <p class="gold" style="font-size:10px;letter-spacing:2px">A BEAUTIFUL STORY, STILL UNFOLDING</p>
+  </div>
+ </div>
+ <div class="card">
+  <p>There are places we haven't visited, memories we haven't made, laughter we haven't shared and beautiful chapters we haven't read yet.</p>
+  <p>There are dreams worth praying for and a future worth working towards.</p>
+  <p>May Allah guide our steps, grant us what is best, and if He writes it as khayr for us, make our journey towards Nikkah beautiful and full of barakah.</p>
+  <p class="serif pink" style="font-size:26px">The most beautiful chapters are sometimes the ones still ahead.</p>
+ </div>
+ <button onclick="go('letter')" style="margin-top:24px">READ THE CURATOR'S FINAL NOTE 💌</button>
+</section>
+
+<section class="screen" id="letter">
+ <div class="eyebrow">The final note</div>
+ <div class="card letter">
+  <div style="text-align:center">
+   <div class="ornament">🖤</div>
+   <h2>To my <span class="pink">Sarauniya.</span></h2>
+   <p class="gold small">FROM THE PERSON WHO BUILT THIS PLACE</p>
+  </div>
+  <p>My beautiful Queen,</p>
+  <p>If you have made it this far, I hope you've realised something: this museum was never really about art, galleries or beautiful displays.</p>
+  <p>It was about finding a different way to celebrate you.</p>
+  <p>Sometimes I think there are so many things I want to tell you that ordinary messages simply aren't enough. So I imagined a place where every room could hold one little reason why you're special to me.</p>
+  <p>I hope you never stop discovering new things about yourself. I hope you keep growing, keep dreaming, keep laughing and keep becoming the woman Allah has destined you to be.</p>
+  <p>I pray that your life is filled with people who appreciate your heart, opportunities that bring out your brilliance and moments that remind you how beautiful life can be.</p>
+  <p>And when you look back at this little creation, I hope you remember that somebody took time to build an entire museum just to say:</p>
+  <p class="serif pink" style="font-size:30px;text-align:center">"You are worth celebrating, even on an ordinary day."</p>
+  <p>May Allah preserve your happiness, protect your dreams and grant you a future filled with goodness.</p>
+  <p>With love, admiration and endless du'as,</p>
+  <div class="signature">Your Hamzain 💜</div>
+ </div>
+ <button onclick="go('finale')" style="margin-top:25px">CLOSE THE MUSEUM ✦</button>
+</section>
+
+<section class="screen" id="finale">
+ <div class="eyebrow">The museum's final inscription</div>
+ <div class="hero-mark"><span>∞</span></div>
+ <h1>Priceless.<br><span class="pink">Always.</span></h1>
+ <p class="subtitle">The doors may close. The lights may dim. But the reason this place exists will never change.</p>
+ <h2 class="serif pink" style="font-size:38px;margin-top:20px">Sarauniya ta. ♡</h2>
+ <p class="small">THE MUSEUM OF YOU · EST. IN MY HEART</p>
+ <button onclick="go('entrance')" style="margin-top:25px">WALK THROUGH AGAIN ↺</button>
+ <div class="footer">CURATED BY HAMZAIN · WITH LOVE</div>
+</section>
+</main>
+
+<script>
+const exhibits=[
+ {
+  icon:"🌹",title:"The Masterpiece",label:"EXHIBIT NO. 001",
+  text:"Beauty is often described with measurements, colours and perfect proportions. But the kind of beauty I admire in you cannot be reduced to any of those things. It is in your presence, your expressions, your smile and the way you make ordinary moments feel special. You are not a copy of anybody. You are your own masterpiece."
+ },
+ {
+  icon:"🦋",title:"The Rare Collection",label:"EXHIBIT NO. 002",
+  text:"There are little details that make a person unforgettable. The way they speak, their reactions, their humour, their habits and the tiny things they probably don't even notice about themselves. Those details make you you. And I hope you never trade your uniqueness for somebody else's idea of perfection."
+ },
+ {
+  icon:"🌌",title:"The Dream Gallery",label:"EXHIBIT NO. 003",
+  text:"This gallery is dedicated to every dream you have not given up on. The goals you talk about, the hopes you keep quietly and the future you are working towards. May Allah make your path easy, bless your efforts and let you experience success that brings peace to your heart."
+ },
+ {
+  icon:"🎀",title:"The Little Things",label:"EXHIBIT NO. 004",
+  text:"Sometimes the smallest details become the biggest memories. A random laugh, a playful moment, a sweet message, a funny reaction or a conversation that makes the day better. I hope you never underestimate the beauty you bring into ordinary moments simply by being yourself."
+ },
+ {
+  icon:"💌",title:"The Love Archive",label:"EXHIBIT NO. 005",
+  text:"This archive contains gratitude. Gratitude for your existence, for the conversations, for the memories and for the chance to know someone as special as you. It holds prayers for your happiness and hopes for your future. Some feelings are too precious to be left unsaid, so here is one: I appreciate you, Sarauniya."
+ },
+ {
+  icon:"✨",title:"The Unwritten",label:"EXHIBIT NO. 006",
+  text:"The most exciting part of a beautiful story is that you don't know everything that comes next. There are new memories to make, new lessons to learn, places to discover and blessings to pray for. May Allah guide every chapter of your life. And may the future hold more goodness than either of us can imagine."
+ }
+];
+let visited=new Set();
+
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const target=document.getElementById(id);
+ target.classList.remove('active');void target.offsetWidth;
+ target.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openExhibit(i){
+ const x=exhibits[i];
+ document.getElementById('detailIcon').textContent=x.icon;
+ document.getElementById('detailTitle').textContent=x.title;
+ document.getElementById('detailText').textContent=x.text;
+ document.getElementById('detailLabel').textContent=x.label;
+ document.getElementById('detail').classList.add('show');
+ visited.add(i);
+ document.getElementById('collectionCount').textContent=visited.size+' OF 6 EXHIBITS VISITED';
+ document.getElementById('progress').innerHTML=exhibits.map((_,n)=>
+  '<span class="'+(visited.has(n)?'done':'')+'"></span>').join('');
+ if(visited.size===6){
+  const b=document.getElementById('galleryNext');
+  b.disabled=false;b.style.opacity='1';
+ }
+}
+function closeExhibit(){
+ document.getElementById('detail').classList.remove('show');
+}
+
+/* Floating gallery lights */
+const holder=document.getElementById('particles');
+for(let i=0;i<35;i++){
+ const p=document.createElement('span');
+ p.className='particle';
+ p.textContent=['✦','♡','✧','·'][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+'%';
+ p.style.bottom=(-Math.random()*100)+'px';
+ p.style.fontSize=(9+Math.random()*15)+'px';
+ p.style.animationDuration=(12+Math.random()*18)+'s';
+ p.style.animationDelay=(-Math.random()*25)+'s';
+ holder.appendChild(p);
+}
+
+/* Optional original gentle ambient melody */
+let audio=null,timer=null,on=false,index=0;
+const notes=[261.63,329.63,392,349.23,293.66,349.23,440,392];
+function playNote(freq){
+ if(!audio)return;
+ const osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type='sine';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.025,audio.currentTime+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.5);
+ osc.connect(gain);gain.connect(audio.destination);
+ osc.start();osc.stop(audio.currentTime+1.6);
+}
+function toggleSound(){
+ const b=document.getElementById('sound');
+ if(!on){
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  audio.resume();on=true;b.textContent='♫ SOUND ON';
+  playNote(notes[index++%notes.length]);
+  timer=setInterval(()=>playNote(notes[index++%notes.length]),1300);
+ }else{
+  on=false;clearInterval(timer);b.textContent='♫ SOUND OFF';
+ }
+}
+</script>
+</body>
+</html>
